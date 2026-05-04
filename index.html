@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>🤖 Interactive Droid Birthday</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
         }
 
         body {
@@ -18,7 +25,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 10px;
             overflow: hidden;
         }
 
@@ -26,12 +33,15 @@
             width: 100%;
             max-width: 900px;
             height: 90vh;
+            max-height: 100vh;
             background: linear-gradient(135deg, #1a0052 0%, #2d0080 50%, #1a0052 100%);
-            border-radius: 30px;
+            border-radius: 20px;
             box-shadow: 0 0 50px rgba(138, 43, 226, 0.5), inset 0 0 30px rgba(75, 0, 130, 0.3);
             border: 3px solid #6a4cff;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Animated background */
@@ -43,6 +53,7 @@
             left: 0;
             opacity: 0.1;
             z-index: 1;
+            pointer-events: none;
         }
 
         .bubble {
@@ -57,6 +68,13 @@
             50% { transform: translateY(-30px) translateX(10px); }
         }
 
+        .pages-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
         .page {
             display: none;
             width: 100%;
@@ -64,10 +82,11 @@
             position: absolute;
             top: 0;
             left: 0;
-            padding: 60px 40px 120px;
+            padding: 50px 20px 100px;
             overflow-y: auto;
             z-index: 10;
             animation: slideIn 0.5s ease-out;
+            -webkit-overflow-scrolling: touch;
         }
 
         @keyframes slideIn {
@@ -93,13 +112,14 @@
             text-align: center;
             background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(75, 0, 130, 0.3));
             border-radius: 20px;
-            padding: 40px;
+            padding: 30px 20px;
+            width: 100%;
         }
 
         .page-title {
-            font-size: 3.5em;
+            font-size: clamp(2em, 8vw, 3.5em);
             font-weight: bold;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             background: linear-gradient(135deg, #00ffff, #00ff88, #00ccff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -109,18 +129,19 @@
             padding: 10px;
             border-radius: 10px;
             transition: all 0.3s ease;
+            word-wrap: break-word;
         }
 
-        .page-title:hover {
+        .page-title:active {
             background: linear-gradient(135deg, #00ff00, #00ffff, #ff00ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            transform: scale(1.05);
+            transform: scale(0.98);
         }
 
         .page-title input {
             width: 100%;
-            font-size: 3.5em;
+            font-size: clamp(2em, 8vw, 3.5em);
             font-weight: bold;
             background: transparent;
             border: 2px dashed #6a4cff;
@@ -129,6 +150,8 @@
             padding: 10px;
             border-radius: 10px;
             font-family: inherit;
+            -webkit-appearance: none;
+            appearance: none;
         }
 
         .page-title input:focus {
@@ -138,23 +161,24 @@
         }
 
         .subtitle {
-            font-size: 2em;
+            font-size: clamp(1.2em, 5vw, 2em);
             color: #ff00ff;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             cursor: pointer;
             padding: 10px;
             border-radius: 10px;
             transition: all 0.3s ease;
+            word-wrap: break-word;
         }
 
-        .subtitle:hover {
+        .subtitle:active {
             color: #00ffff;
             background: rgba(255, 0, 255, 0.1);
         }
 
         .subtitle input {
             width: 100%;
-            font-size: 2em;
+            font-size: clamp(1.2em, 5vw, 2em);
             background: transparent;
             border: 2px dashed #6a4cff;
             color: #ff00ff;
@@ -162,6 +186,8 @@
             padding: 10px;
             border-radius: 10px;
             font-family: inherit;
+            -webkit-appearance: none;
+            appearance: none;
         }
 
         .subtitle input:focus {
@@ -171,7 +197,7 @@
         }
 
         .decorative-text {
-            font-size: 1.5em;
+            font-size: clamp(1.2em, 4vw, 1.5em);
             color: #00ccff;
             margin: 20px 0;
             animation: pulse 2s ease-in-out infinite;
@@ -188,19 +214,28 @@
             height: 100%;
             display: flex;
             flex-direction: column;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .photo-title {
+            text-align: center;
+            color: #00ffff;
+            font-size: clamp(1.2em, 4vw, 1.5em);
+            margin-bottom: 10px;
         }
 
         .photo-container {
-            flex: 1;
+            flex: 0.5;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 30px;
+            min-height: 200px;
         }
 
         .photo-upload {
-            width: 300px;
-            height: 300px;
+            width: min(300px, 80vw);
+            aspect-ratio: 1;
             border: 4px dashed #00ff88;
             border-radius: 20px;
             display: flex;
@@ -213,10 +248,10 @@
             overflow: hidden;
         }
 
-        .photo-upload:hover {
+        .photo-upload:active {
             border-color: #00ffff;
             box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
-            transform: scale(1.05);
+            transform: scale(0.98);
         }
 
         .photo-upload img {
@@ -229,7 +264,7 @@
         .photo-placeholder {
             text-align: center;
             color: #00ccff;
-            font-size: 1.2em;
+            font-size: clamp(1em, 3vw, 1.2em);
         }
 
         .photo-input {
@@ -241,39 +276,51 @@
             width: 100%;
             background: rgba(138, 43, 226, 0.2);
             border-radius: 15px;
-            padding: 30px;
+            padding: 15px;
             border: 2px solid #6a4cff;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
         .message-label {
-            font-size: 1.5em;
+            font-size: clamp(1em, 3vw, 1.3em);
             color: #00ff88;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
 
         .word-count {
             background: rgba(0, 255, 136, 0.2);
-            padding: 8px 15px;
+            padding: 5px 10px;
             border-radius: 8px;
             color: #00ffff;
             font-weight: bold;
+            font-size: 0.9em;
+            white-space: nowrap;
         }
 
         textarea {
             width: 100%;
-            height: 200px;
+            flex: 1;
+            min-height: 120px;
             background: rgba(15, 61, 46, 0.5);
             border: 2px solid #00ff88;
             border-radius: 10px;
             color: #00ff88;
-            padding: 15px;
+            padding: 10px;
             font-family: 'Courier New', monospace;
             font-size: 1em;
-            resize: vertical;
+            resize: none;
             transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-user-select: text;
+            user-select: text;
         }
 
         textarea:focus {
@@ -288,33 +335,41 @@
 
         /* Navigation */
         .navigation {
-            position: fixed;
-            bottom: 30px;
+            position: absolute;
+            bottom: 10px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 15px;
+            gap: 8px;
             z-index: 20;
+            width: 95%;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .nav-btn {
-            padding: 12px 25px;
+            padding: 10px 15px;
             border: 2px solid #6a4cff;
             background: rgba(106, 76, 255, 0.2);
             color: #00ffff;
             border-radius: 25px;
             cursor: pointer;
-            font-size: 1em;
+            font-size: clamp(0.8em, 2vw, 0.95em);
             font-weight: bold;
             transition: all 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-user-select: none;
+            user-select: none;
+            white-space: nowrap;
         }
 
-        .nav-btn:hover {
+        .nav-btn:active {
             background: rgba(106, 76, 255, 0.5);
             box-shadow: 0 0 20px rgba(106, 76, 255, 0.8);
-            transform: translateY(-3px);
+            transform: scale(0.97);
         }
 
         .nav-btn:disabled {
@@ -324,35 +379,41 @@
         }
 
         .page-indicator {
-            position: fixed;
-            top: 30px;
-            right: 30px;
-            font-size: 1.2em;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: clamp(0.9em, 2vw, 1.1em);
             color: #00ffff;
             background: rgba(106, 76, 255, 0.3);
-            padding: 10px 20px;
+            padding: 8px 15px;
             border-radius: 25px;
             border: 2px solid #6a4cff;
             z-index: 20;
         }
 
         .dots {
-            position: fixed;
-            top: 30px;
-            left: 30px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
             display: flex;
-            gap: 10px;
+            gap: 8px;
             z-index: 20;
         }
 
         .dot {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: rgba(106, 76, 255, 0.4);
             border: 2px solid #6a4cff;
             cursor: pointer;
             transition: all 0.3s ease;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .dot:active {
+            transform: scale(0.9);
         }
 
         .dot.active {
@@ -361,7 +422,7 @@
         }
 
         .droid-icon {
-            font-size: 2em;
+            font-size: clamp(2em, 6vw, 3em);
             margin-bottom: 20px;
             animation: bounce 2s ease-in-out infinite;
         }
@@ -371,32 +432,51 @@
             50% { transform: translateY(-20px); }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 600px) {
+            .main-container {
+                border-radius: 15px;
+                border: 2px solid #6a4cff;
+            }
+
             .page {
-                padding: 40px 20px 120px;
-            }
-
-            .page-title {
-                font-size: 2em;
-            }
-
-            .subtitle {
-                font-size: 1.3em;
-            }
-
-            .photo-upload {
-                width: 200px;
-                height: 200px;
+                padding: 40px 15px 110px;
             }
 
             .navigation {
-                bottom: 20px;
-                gap: 10px;
+                bottom: 5px;
+                gap: 5px;
             }
 
             .nav-btn {
-                padding: 10px 15px;
-                font-size: 0.9em;
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+
+            .birthday-page {
+                padding: 20px 15px;
+            }
+
+            .message-section {
+                padding: 12px;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .page {
+                padding: 30px 15px 100px;
+            }
+
+            .droid-icon {
+                font-size: 2em;
+                margin-bottom: 10px;
+            }
+
+            .decorative-text {
+                margin: 10px 0;
+            }
+
+            textarea {
+                min-height: 100px;
             }
         }
     </style>
@@ -409,105 +489,105 @@
         <div class="dots" id="dotsContainer"></div>
         <div class="page-indicator"><span id="currentPage">1</span> / 5</div>
 
-        <!-- Page 1: Happy Birthday -->
-        <div class="page active" id="page1">
-            <div class="birthday-page">
-                <div class="droid-icon">🤖</div>
-                <div class="page-title" onclick="editText(this)">
-                    <input type="text" value="HAPPY BIRTHDAY" style="display: none;">
-                    HAPPY BIRTHDAY
-                </div>
-                <div class="decorative-text">✨ 🎉 ✨</div>
-                <div class="subtitle" onclick="editText(this)">
-                    <input type="text" value="To My Special Droid" style="display: none;">
-                    To My Special Droid
-                </div>
-            </div>
-        </div>
-
-        <!-- Page 2: Happy Birthday -->
-        <div class="page" id="page2">
-            <div class="birthday-page">
-                <div class="droid-icon">🎂</div>
-                <div class="page-title" onclick="editText(this)">
-                    <input type="text" value="MAKE A WISH!" style="display: none;">
-                    MAKE A WISH!
-                </div>
-                <div class="decorative-text">🌟 💫 🌟</div>
-                <div class="subtitle" onclick="editText(this)">
-                    <input type="text" value="On this special day" style="display: none;">
-                    On this special day
-                </div>
-            </div>
-        </div>
-
-        <!-- Page 3: Happy Birthday -->
-        <div class="page" id="page3">
-            <div class="birthday-page">
-                <div class="droid-icon">🎈</div>
-                <div class="page-title" onclick="editText(this)">
-                    <input type="text" value="YOU'RE AMAZING!" style="display: none;">
-                    YOU'RE AMAZING!
-                </div>
-                <div class="decorative-text">🎊 💝 🎊</div>
-                <div class="subtitle" onclick="editText(this)">
-                    <input type="text" value="Thank you for being you" style="display: none;">
-                    Thank you for being you
-                </div>
-            </div>
-        </div>
-
-        <!-- Page 4: Happy Birthday -->
-        <div class="page" id="page4">
-            <div class="birthday-page">
-                <div class="droid-icon">💝</div>
-                <div class="page-title" onclick="editText(this)">
-                    <input type="text" value="I LOVE YOU!" style="display: none;">
-                    I LOVE YOU!
-                </div>
-                <div class="decorative-text">💖 ✨ 💖</div>
-                <div class="subtitle" onclick="editText(this)">
-                    <input type="text" value="Let's celebrate together" style="display: none;">
-                    Let's celebrate together
-                </div>
-            </div>
-        </div>
-
-        <!-- Page 5: Photos & Message -->
-        <div class="page" id="page5">
-            <div class="photo-page">
-                <div style="text-align: center; color: #00ffff; font-size: 1.5em; margin-bottom: 20px;">
-                    📸 Add a Special Photo 📸
-                </div>
-                <div class="photo-container">
-                    <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
-                        <img id="photoDisplay" style="display: none;">
-                        <div class="photo-placeholder" id="photoPlaceholder">
-                            <div style="font-size: 3em; margin-bottom: 10px;">🖼️</div>
-                            <div>Click to upload photo</div>
-                        </div>
+        <div class="pages-container">
+            <!-- Page 1: Happy Birthday -->
+            <div class="page active" id="page1">
+                <div class="birthday-page">
+                    <div class="droid-icon">🤖</div>
+                    <div class="page-title" onclick="editText(this)">
+                        <input type="text" value="HAPPY BIRTHDAY" style="display: none;">
+                        HAPPY BIRTHDAY
                     </div>
-                    <input type="file" id="photoInput" class="photo-input" accept="image/*">
-                </div>
-
-                <div class="message-section">
-                    <div class="message-label">
-                        <span>💬 Your 1000-Word Message</span>
-                        <div class="word-count">
-                            <span id="wordCount">0</span> / 1000
-                        </div>
+                    <div class="decorative-text">✨ 🎉 ✨</div>
+                    <div class="subtitle" onclick="editText(this)">
+                        <input type="text" value="To My Special Droid" style="display: none;">
+                        To My Special Droid
                     </div>
-                    <textarea id="message" placeholder="Write your heartfelt birthday message here... Tell him why he's special to you! 💕"></textarea>
+                </div>
+            </div>
+
+            <!-- Page 2: Happy Birthday -->
+            <div class="page" id="page2">
+                <div class="birthday-page">
+                    <div class="droid-icon">🎂</div>
+                    <div class="page-title" onclick="editText(this)">
+                        <input type="text" value="MAKE A WISH!" style="display: none;">
+                        MAKE A WISH!
+                    </div>
+                    <div class="decorative-text">🌟 💫 🌟</div>
+                    <div class="subtitle" onclick="editText(this)">
+                        <input type="text" value="On this special day" style="display: none;">
+                        On this special day
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Happy Birthday -->
+            <div class="page" id="page3">
+                <div class="birthday-page">
+                    <div class="droid-icon">🎈</div>
+                    <div class="page-title" onclick="editText(this)">
+                        <input type="text" value="YOU'RE AMAZING!" style="display: none;">
+                        YOU'RE AMAZING!
+                    </div>
+                    <div class="decorative-text">🎊 💝 🎊</div>
+                    <div class="subtitle" onclick="editText(this)">
+                        <input type="text" value="Thank you for being you" style="display: none;">
+                        Thank you for being you
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Happy Birthday -->
+            <div class="page" id="page4">
+                <div class="birthday-page">
+                    <div class="droid-icon">💝</div>
+                    <div class="page-title" onclick="editText(this)">
+                        <input type="text" value="I LOVE YOU!" style="display: none;">
+                        I LOVE YOU!
+                    </div>
+                    <div class="decorative-text">💖 ✨ 💖</div>
+                    <div class="subtitle" onclick="editText(this)">
+                        <input type="text" value="Let's celebrate together" style="display: none;">
+                        Let's celebrate together
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 5: Photos & Message -->
+            <div class="page" id="page5">
+                <div class="photo-page">
+                    <div class="photo-title">📸 Add a Special Photo 📸</div>
+                    <div class="photo-container">
+                        <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                            <img id="photoDisplay" style="display: none;">
+                            <div class="photo-placeholder" id="photoPlaceholder">
+                                <div style="font-size: 2.5em; margin-bottom: 10px;">🖼️</div>
+                                <div>Tap to add photo</div>
+                            </div>
+                        </div>
+                        <input type="file" id="photoInput" class="photo-input" accept="image/*" capture="environment">
+                    </div>
+
+                    <div class="message-section">
+                        <div class="message-label">
+                            <span>💬 Message</span>
+                            <div class="word-count">
+                                <span id="wordCount">0</span> / 1000
+                            </div>
+                        </div>
+                        <textarea id="message" placeholder="Write your message here..."></textarea>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Navigation -->
-    <div class="navigation">
-        <button class="nav-btn" id="prevBtn" onclick="previousPage()">← Previous</button>
-        <button class="nav-btn" id="nextBtn" onclick="nextPage()">Next →</button>
-        <button class="nav-btn" onclick="downloadCard()">💾 Download</button>
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="previousPage()">← Prev</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextPage()">Next →</button>
+            <button class="nav-btn" onclick="downloadCard()">💾 Download</button>
+        </div>
     </div>
 
     <script>
@@ -554,6 +634,9 @@
             // Update buttons
             document.getElementById('prevBtn').disabled = pageNum === 1;
             document.getElementById('nextBtn').disabled = pageNum === totalPages;
+
+            // Scroll to top on mobile
+            window.scrollTo(0, 0);
         }
 
         function nextPage() {
@@ -641,6 +724,7 @@
         // Initialize
         generateBubbles();
         createDots();
+        showPage(1);
     </script>
 </body>
 </html>
